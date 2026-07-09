@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#080608" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="#D11F35" stroke-opacity=".45" />
+  <path
+    d="M13 31.5C16.9 22.6 24.1 18 32 18C39.9 18 47.1 22.6 51 31.5C47.1 40.4 39.9 45 32 45C24.1 45 16.9 40.4 13 31.5Z"
+    fill="#14080D"
+    stroke="#F1E6CE"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M31.7 22.6C38.4 22.6 43.1 26 46.2 31.5C43.1 37 38.4 40.4 31.7 40.4C25.1 40.4 20.8 37.3 17.8 31.5C20.8 25.7 25.1 22.6 31.7 22.6Z"
+    fill="url(#eyeGlow)"
+  />
+  <circle cx="38.8" cy="31.5" r="7.4" fill="#D11F35" />
+  <circle cx="38.8" cy="31.5" r="3" fill="#FFF5E1" />
+  <circle cx="38.8" cy="31.5" r="1.4" fill="#080608" />
+  <path d="M20.6 42.2L25 35.8L29.5 42.2" stroke="#D11F35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <radialGradient id="eyeGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(35 31.5) rotate(180) scale(20 12.5)">
+      <stop offset="0" stop-color="#6A0B18" />
+      <stop offset=".65" stop-color="#2B0B12" />
+      <stop offset="1" stop-color="#12070B" />
+    </radialGradient>
+  </defs>
+</svg>

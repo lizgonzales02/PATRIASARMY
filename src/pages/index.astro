@@ -1,0 +1,246 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SceneImage from "../components/SceneImage";
+import ScrollAnimator from "../components/ScrollAnimator";
+import SiteMenu from "../components/SiteMenu.astro";
+import "../styles/global.css";
+
+const disfrutaras = [
+  { emoji: "🧁", nombre: "Decora tu torta", desc: "Personaliza tu torta con diferentes toppings, cremas y decoraciones. ¡Deja volar tu creatividad!" },
+  { emoji: "🎮", nombre: "Juegos y dinámicas", desc: "Participa en retos, trivias y actividades grupales para divertirte con otros asistentes." },
+  { emoji: "🎵", nombre: "Música y proyecciones", desc: "Disfruta de los mejores éxitos de BTS, conciertos, videos y contenido exclusivo durante todo el evento." },
+  { emoji: "📸", nombre: "Photo Zones", desc: "Espacios especialmente decorados para que captures recuerdos increíbles con tus amigos." },
+  { emoji: "🛍️", nombre: "Tiendita ARMY", desc: "Encuentra productos temáticos como photocards, stickers, llaveros, accesorios y mucho más." },
+  { emoji: "🥤", nombre: "Bebidas y dulces", desc: "Frappés, bebidas temáticas, postres y snacks preparados especialmente para el evento." },
+  { emoji: "🎁", nombre: "Sorteos y premios", desc: "Participa durante toda la tarde y gana increíbles premios sorpresa." },
+  { emoji: "🎨", nombre: "Arte y cultura", desc: "Una experiencia que une la pasión por BTS con expresiones artísticas inspiradas en nuestra cultura." },
+];
+
+const zonas = [
+  { emoji: "🧁", nombre: "Zona de decoración", desc: "Cada participante tendrá su torta, manga, toppings y todo lo necesario para dejar volar su creatividad." },
+  { emoji: "🎤", nombre: "Escenario", desc: "Música, videos, dinámicas, trivias y concursos durante toda la tarde." },
+  { emoji: "📸", nombre: "Photo Zone", desc: "Espacios Instagrameables para que te lleves los mejores recuerdos." },
+  { emoji: "🛍️", nombre: "Mercadito", desc: "Encuentra llaveros, stickers, photocards, accesorios y más sorpresas." },
+  { emoji: "🥤", nombre: "Bebidas y dulces", desc: "Bebidas especiales temáticas, snacks, dulces y mucho más para disfrutar." },
+  { emoji: "🎨", nombre: "Arte Amazónico", desc: "Una intervención artística que celebra nuestra identidad, cultura y naturaleza." },
+  { emoji: "🎲", nombre: "Zona de juegos", desc: "Participa en juegos grupales, trivias y gana premios increíbles." },
+];
+
+const cronograma = [
+  { hora: "3:00 PM", actividad: "Recepción y bienvenida" },
+  { hora: "3:15 PM", actividad: "Apertura del evento" },
+  { hora: "3:30 PM", actividad: "¡A decorar tu torta BTS!" },
+  { hora: "4:15 PM", actividad: "Juego 1: Trivia BTS" },
+  { hora: "4:45 PM", actividad: "Juego 2: Adivina la canción" },
+  { hora: "5:15 PM", actividad: "Dinámica especial" },
+  { hora: "5:45 PM", actividad: "Concurso: La torta más creativa" },
+  { hora: "6:15 PM", actividad: "Random Dance" },
+  { hora: "6:45 PM", actividad: "Sorteos y premios" },
+  { hora: "7:15 PM", actividad: "Mensaje especial del invitado" },
+  { hora: "7:30 PM", actividad: "Foto grupal" },
+  { hora: "8:00 PM", actividad: "Cierre del evento" },
+];
+
+const reglas = [
+  "Respeta a todos los asistentes.",
+  "Cuidemos el local y los materiales.",
+  "Participa con entusiasmo y respeto.",
+  "Toma fotos, crea recuerdos y compártelos con responsabilidad.",
+];
+
+const incluye = [
+  "Kit completo para decorar tu torta.",
+  "Bebida de bienvenida.",
+  "Acceso a todas las actividades.",
+  "Guía del evento.",
+  "Participación en sorteos.",
+  "Photo Zones.",
+  "Dinámicas y concursos.",
+  "Muchas sorpresas más.",
+];
+
+const heroStats = [
+  { label: "Fecha", value: "26 de Julio" },
+  { label: "Lugar", value: "Morona 320 · Iquitos" },
+  { label: "Entrada", value: "S/ 30" },
+  { label: "Inicio", value: "3:00 PM" },
+];
+---
+
+<Layout
+  title="BTS Cake Fest | Fiestas Patrias 26 de Julio - Iquitos"
+  description="Evento ARMY de Fiestas Patrias el 26 de julio en Morona 320, Iquitos - Perú. Decora tu torta, trivia BTS, música, photo zones, tiendita ARMY, bebidas, sorteos y más. Entradas S/30."
+>
+  <main class="landing-shell gta-inspired">
+    <ScrollAnimator client:load />
+    <SiteMenu showHomeLink={false} />
+
+    <!-- HERO -->
+    <section class="full-hero" data-reveal-group>
+      <div class="full-hero-media media-tilt" data-reveal>
+        <SceneImage
+          src="/hope2026.png"
+          alt="BTS Cake Fest - Fiestas Patrias en Morona 320, Iquitos"
+          className="scene-art full-hero-art"
+          loading="eager"
+        />
+      </div>
+      <div class="full-hero-overlay"></div>
+      <div class="full-hero-copy panel" data-reveal>
+        <p class="eyebrow">Fiestas Patrias · 26 de Julio · Morona 320, Iquitos - Perú</p>
+        <p class="hero-kicker">movimiento cultural, artistico y social</p>
+        <h1>BTS CAKE FEST</h1>
+        <p class="hero-deck">
+          El evento ARMY más esperado de Fiestas Patrias. Decora tu torta, juega, canta,
+          sube tu foto y vive una tarde llena de sorpresas. Reserva tu lugar.
+        </p>
+        <div class="hero-buttons">
+          <a href="/tickets" class="hero-btn hero-btn-primary">Compra tu entrada</a>
+          <a href="/fotos" class="hero-btn hero-btn-secondary">Sube tu foto</a>
+        </div>
+        <ul class="hero-stats">
+          {heroStats.map((s) => (
+            <li class="hero-stat">
+              <span class="hero-stat-label">{s.label}</span>
+              <span class="hero-stat-value">{s.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="tension-band panel" data-reveal-group>
+      <div class="tension-band-head" data-reveal>
+        <p class="eyebrow">¿Te animas?</p>
+        <h2>¿Eres ARMY de Iquitos y no sabes qué hacer el 26 de Julio?</h2>
+        <p class="tension-subtext">
+          No te preocupes, te invitamos al evento más esperado del mes. Reserva tu
+          lugar y asegúrate de no perderte esta experiencia.
+        </p>
+      </div>
+      <div class="tension-band-grid tension-buttons">
+        <a href="/tickets" class="tension-card tension-btn">Compra tu entrada</a>
+        <a href="/fotos" class="tension-card tension-btn">Sube tu foto</a>
+      </div>
+    </section>
+
+    <!-- DISFRUTARAS -->
+    <section class="menu-section panel" id="disfrutaras" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">🎉 Disfrutarás de</p>
+        <h2>8 actividades para celebrar juntos el 26 de Julio</h2>
+      </div>
+      <div class="menu-section-grid actividad-grid">
+        {disfrutaras.map((a, index) => (
+          <article class="menu-card actividad-card" data-reveal>
+            <span class="actividad-emoji">{a.emoji}</span>
+            <h3>{a.nombre}</h3>
+            <p class="actividad-desc">{a.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ZONAS -->
+    <section class="zonas-section panel" id="zonas" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">📍 Así será cada zona</p>
+        <h2>Recorre las zonas del evento</h2>
+      </div>
+      <div class="zonas-grid">
+        {zonas.map((z) => (
+          <article class="zona-card" data-reveal>
+            <span class="zona-emoji">{z.emoji}</span>
+            <div class="zona-body">
+              <h3>{z.nombre}</h3>
+              <p>{z.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA -->
+    <section class="crono-section panel" id="cronograma" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">🕒 Cronograma del evento</p>
+        <h2>La tarde actividades para actividades</h2>
+      </div>
+      <div class="crono-table" data-reveal>
+        <div class="crono-row crono-header">
+          <span>Hora</span>
+          <span>Actividad</span>
+        </div>
+        {cronograma.map((c) => (
+          <div class="crono-row">
+            <span class="crono-hora">{c.hora}</span>
+            <span class="crono-act">{c.actividad}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- INCLUYE -->
+    <section class="incluye-section panel" id="incluye" data-reveal-group>
+      <div class="incluye-grid">
+        <div class="incluye-card" data-reveal>
+          <p class="eyebrow">🎁 Incluye tu entrada</p>
+          <h2>Todo lo que recibes con S/ 30</h2>
+          <ul class="incluye-list">
+            {incluye.map((i) => (
+              <li><span class="incluye-check">✔</span> {i}</li>
+            ))}
+          </ul>
+          <div class="hero-buttons">
+            <a href="/tickets" class="hero-btn hero-btn-primary">Comprar entrada</a>
+          </div>
+        </div>
+        <div class="incluye-card incluye-card-rules" data-reveal>
+          <p class="eyebrow">📜 Reglas del evento</p>
+          <ul class="reglas-list">
+            {reglas.map((r) => (
+              <li><span class="regla-check">✔</span> {r}</li>
+            ))}
+          </ul>
+          <div class="regla-importante">
+            <p class="eyebrow">❗ Importante</p>
+            <p>El evento sigue un cronograma establecido.</p>
+            <p>Llegar tarde puede hacer que pierdas algunas actividades.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="ending-panel panel" data-reveal-group>
+      <div class="ending-copy" data-reveal>
+        <p class="eyebrow">Nos vemos el 26 de Julio · 3:00 PM · Morona 320, Iquitos</p>
+        <h2>Una tarde para celebrar Fiestas Patrias entre ARMY, en Iquitos.</h2>
+        <p>
+          Decora tu torta, juega, canta, sube tu foto y llévate un recuerdo de la
+          tiendita ARMY. Reserva tu lugar y sé parte de la experiencia.
+        </p>
+        <div class="hero-buttons">
+          <a href="/tickets" class="hero-btn hero-btn-primary">Compra tu entrada</a>
+          <a href="/fotos" class="hero-btn hero-btn-secondary">Sube tu foto</a>
+        </div>
+        <div class="address-card">
+          <span class="address-icon">📍</span>
+          <div class="address-body">
+            <span class="address-label">Lugar del evento</span>
+            <span class="address-line">Morona 320 · Iquitos - Perú</span>
+            <a
+              class="address-map"
+              href="https://www.google.com/maps/search/?api=1&query=Morona+320+Iquitos+Peru"
+              target="_blank"
+              rel="noopener"
+            >
+              Ver en Google Maps →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

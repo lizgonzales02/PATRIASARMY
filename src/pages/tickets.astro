@@ -1,0 +1,160 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SceneImage from "../components/SceneImage";
+import SiteMenu from "../components/SiteMenu.astro";
+import "../styles/global.css";
+
+const PRECIO = 30;
+---
+
+<Layout
+  title="Compra tu entrada | BTS Cake Fest - Fiestas Patrias 26 de Julio"
+  description="Reserva tu entrada para el BTS Cake Fest el 26 de julio en Morona 320, Iquitos - Perú. S/30 por entrada, incluye kit para decorar tu torta, bebida de bienvenida y acceso a todas las actividades."
+>
+  <main class="landing-shell gta-inspired">
+    <SiteMenu />
+
+    <section class="full-hero subpage-hero" data-reveal-group>
+      <div class="full-hero-media" data-reveal>
+        <SceneImage
+          src="/peru-bts.jpg"
+          alt="Entradas para el BTS Cake Fest"
+          className="scene-art full-hero-art"
+          loading="eager"
+        />
+      </div>
+      <div class="full-hero-overlay"></div>
+      <div class="full-hero-copy panel" data-reveal>
+        <p class="eyebrow">Entradas · 26 de Julio · Morona 320, Iquitos</p>
+        <h1>Compra tu entrada</h1>
+        <p class="hero-deck">
+          Asegura tu lugar en el BTS Cake Fest el 26 de julio a las 3:00 PM en Morona 320,
+          Iquitos - Perú. Entrada general S/ 30, incluye kit para decorar tu torta,
+          bebida de bienvenida y acceso a todas las actividades. Plazas limitadas.
+        </p>
+        <div class="hero-buttons">
+          <a href="/" class="hero-btn hero-btn-secondary">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section panel" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">Reserva</p>
+        <h2>Completa tus datos para reservar.</h2>
+        <p class="menu-section-subtext">
+          Esta es una reserva de inscripción. Al enviar verás un resumen con el total a
+          pagar y un código. La confirmación final la entregas el día del evento.
+        </p>
+        <div class="ticket-info-badges">
+          <span class="ticket-info-badge">🧁 Kit de decoración incluido</span>
+          <span class="ticket-info-badge">🥤 Bebida de bienvenida</span>
+          <span class="ticket-info-badge">📸 Photo Zones</span>
+          <span class="ticket-info-badge">🎁 Participación en sorteos</span>
+          <span class="ticket-info-badge">🕒 3:00 PM a 8:00 PM</span>
+        </div>
+      </div>
+
+      <form class="ticket-form" id="ticket-form" data-reveal>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Nombres y apellidos</span>
+            <input type="text" name="nombres" required placeholder="Tu nombre completo" autocomplete="name" />
+          </label>
+          <label class="form-field">
+            <span>Correo</span>
+            <input type="email" name="correo" required placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Celular</span>
+            <input type="tel" name="celular" required placeholder="999 999 999" autocomplete="tel" />
+          </label>
+          <label class="form-field">
+            <span>¿Cuántas entradas?</span>
+            <input type="number" name="cantidad" id="cantidad" min="1" max="20" value="1" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field form-field-wide">
+            <span>Keke (pastel) — costo adicional</span>
+            <select name="keke" id="keke">
+              <option value="0">Sin keke (solo materiales de deco)</option>
+              <option value="15">1 keke — S/ 15</option>
+              <option value="28">2 kekes — S/ 28</option>
+              <option value="40">3 kekes — S/ 40</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field form-field-wide">
+            <span>Nota (opcional)</span>
+            <textarea name="nota" rows="2" placeholder="Alergias, comentario, etc."></textarea>
+          </label>
+        </div>
+
+        <div class="ticket-resumen" id="ticket-resumen">
+          <div class="ticket-resumen-line">
+            <span>Entradas (S/ 30 c/u)</span>
+            <span id="resumen-entradas">S/ 30</span>
+          </div>
+          <div class="ticket-resumen-line">
+            <span>Keke</span>
+            <span id="resumen-keke">S/ 0</span>
+          </div>
+          <div class="ticket-resumen-line ticket-resumen-total">
+            <span>Total a pagar</span>
+            <span id="resumen-total">S/ 30</span>
+          </div>
+        </div>
+
+        <button type="submit" class="hero-btn hero-btn-primary form-submit">Reservar entrada</button>
+        <p class="form-note" id="form-note" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <script is:inline define:vars={{ PRECIO }}>
+    (() => {
+      const form = document.getElementById("ticket-form");
+      const cantidad = document.getElementById("cantidad");
+      const keke = document.getElementById("keke");
+      const rEnt = document.getElementById("resumen-entradas");
+      const rKek = document.getElementById("resumen-keke");
+      const rTot = document.getElementById("resumen-total");
+      const note = document.getElementById("form-note");
+
+      const fmt = (n) => "S/ " + n.toLocaleString("es-PE");
+
+      function actualizar() {
+        const cant = Math.max(1, parseInt(cantidad.value, 10) || 1);
+        const totalEnt = cant * PRECIO;
+        const totalKek = parseInt(keke.value, 10) || 0;
+        rEnt.textContent = fmt(totalEnt);
+        rKek.textContent = fmt(totalKek);
+        rTot.textContent = fmt(totalEnt + totalKek);
+      }
+
+      [cantidad, keke].forEach((el) => el.addEventListener("input", actualizar));
+      actualizar();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const cant = Math.max(1, parseInt(data.get("cantidad"), 10) || 1);
+        const totalKek = parseInt(data.get("keke"), 10) || 0;
+        const total = cant * PRECIO + totalKek;
+        const ref = "BTS" + Date.now().toString().slice(-6);
+        note.hidden = false;
+        note.textContent =
+          "¡Reserva registrada! Código: " + ref +
+          ". Total: " + fmt(total) + " (" + cant + " entradas" +
+          (totalKek ? " + keke" : "") + "). " +
+          "Presenta este código el 26 de julio en el evento para finalizar el pago.";
+        note.classList.add("form-note-ok");
+        window.scrollTo({ top: note.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+      });
+    })();
+  </script>
+</Layout>

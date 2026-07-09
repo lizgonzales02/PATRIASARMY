@@ -1,0 +1,113 @@
+---
+import { ClientRouter } from "astro:transitions";
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+};
+
+const {
+  title = "BTS Cake Fest | Fiestas Patrias 26 de Julio - Morona 320, Iquitos",
+  description = "Evento ARMY de Fiestas Patrias el 26 de julio en Morona 320, Iquitos - Perú. Decora tu torta, trivia BTS, música, photo zones, tiendita ARMY, bebidas, sorteos y más. Entradas S/30.",
+  image = "/peru-bts.jpg",
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).toString() : Astro.url.pathname;
+const socialImage = site ? new URL(image, site).toString() : image;
+const robots = noindex ? "noindex, nofollow" : "index, follow";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content={robots} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="BTS, ARMY, Fiestas Patrias, 26 de julio, Morona 320, Iquitos, evento ARMY, trivia BTS, deco de pasteles, tienda ARMY, sorteos, entradas S/30" />
+    <meta name="theme-color" content="#060608" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="BTS Cake Fest | Fiestas Patrias 26 de Julio" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Evento ARMY de Fiestas Patrias en Iquitos, 26 de julio." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Evento ARMY de Fiestas Patrias en Iquitos, 26 de julio." />
+    <ClientRouter />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      (() => {
+        if (window.__tgMenuBootstrapped) return;
+        window.__tgMenuBootstrapped = true;
+
+        const setupMenu = () => {
+          const root = document.documentElement;
+          const menu = document.querySelector("[data-menu-panel]");
+          const toggle = document.querySelector("[data-menu-toggle]");
+          const closeButton = document.querySelector("[data-menu-close]");
+          const links = document.querySelectorAll("[data-menu-link]");
+
+          if (!(menu instanceof HTMLElement) || !(toggle instanceof HTMLButtonElement)) {
+            return;
+          }
+
+          const setMenuState = (isOpen) => {
+            if (!isOpen && menu.contains(document.activeElement)) {
+              toggle.focus();
+            }
+
+            menu.dataset.open = String(isOpen);
+            menu.setAttribute("aria-hidden", String(!isOpen));
+            menu.inert = !isOpen;
+            toggle.setAttribute("aria-expanded", String(isOpen));
+            toggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+            root.classList.toggle("menu-open", isOpen);
+          };
+
+          setMenuState(false);
+
+          toggle.onclick = () => setMenuState(menu.dataset.open !== "true");
+          if (closeButton instanceof HTMLButtonElement) {
+            closeButton.onclick = () => setMenuState(false);
+          }
+
+          links.forEach((link) => {
+            if (link instanceof HTMLAnchorElement) {
+              link.onclick = () => setMenuState(false);
+            }
+          });
+
+          window.onkeydown = (event) => {
+            if (event.key === "Escape" && menu.dataset.open === "true") {
+              setMenuState(false);
+            }
+          };
+        };
+
+        document.addEventListener("astro:page-load", setupMenu);
+        setupMenu();
+      })();
+    </script>
+  </body>
+</html>

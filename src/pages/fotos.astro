@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteMenu from "../components/SiteMenu.astro";
+import FotoWall from "../components/FotoWall.tsx";
+import QrCode from "../components/QrCode.tsx";
+import "../styles/global.css";
+---
+
+<Layout
+  title="Zona de fotos | BTS Cake Fest - Fiestas Patrias 26 de Julio"
+  description="Sube tu foto del BTS Cake Fest el 26 de julio en Morona 320, Iquitos. Escanea el QR del evento o entra a esta sección y aparecerás en la galería."
+>
+  <main class="landing-shell gta-inspired">
+    <SiteMenu />
+
+    <section class="full-hero subpage-hero" data-reveal-group>
+      <div class="full-hero-media" data-reveal>
+        <img
+          src="/hope2026.png"
+          alt="Zona de fotos del evento"
+          class="scene-art full-hero-art"
+          loading="eager"
+        />
+      </div>
+      <div class="full-hero-overlay"></div>
+      <div class="full-hero-copy panel" data-reveal>
+        <p class="eyebrow">Zona de fotos · 26 de Julio · Iquitos</p>
+        <h1>Sube tu foto</h1>
+        <p class="hero-deck">
+          Escanea el QR del evento y sube tu foto favorita del BTS Cake Fest.
+          Aparecerá en la galería de la página para que toda la comunidad ARMY la vea.
+        </p>
+        <div class="hero-buttons">
+          <a href="/" class="hero-btn hero-btn-secondary">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fotos-qr panel" data-reveal-group>
+      <div class="fotos-qr-copy" data-reveal>
+        <p class="eyebrow">Sin papel, sin descargas</p>
+        <h2>Escanea, sube y aparece en la web.</h2>
+        <p class="fotos-qr-text">
+          Apunta la cámara al QR y abre esta sección en tu celular. Elige la foto que
+          más te guste del evento y aparecerá en la galería junto al resto del fandom.
+        </p>
+        <ul class="fotos-qr-pasos">
+          <li><b>1.</b> Escanea el QR con la cámara de tu celular.</li>
+          <li><b>2.</b> Entra a la sección de fotos.</li>
+          <li><b>3.</b> Elige tu foto, pon tu nombre y súbela.</li>
+        </ul>
+      </div>
+      <div class="fotos-qr-qr" data-reveal>
+        <QrCode ruta="/fotos" client:load alt="QR para subir tu foto" />
+      </div>
+    </section>
+
+    <section class="menu-section panel" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">Comparte</p>
+        <h2>Tu foto, tu momento.</h2>
+        <p class="menu-section-subtext">
+          Subí tu mejor foto del evento y formá parte de la galería ARMY.
+        </p>
+      </div>
+      <div data-reveal>
+        <FotoWall client:load />
+      </div>
+    </section>
+  </main>
+</Layout>

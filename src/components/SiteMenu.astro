@@ -1,0 +1,49 @@
+---
+type Props = {
+  showHomeLink?: boolean;
+};
+
+const { showHomeLink = true } = Astro.props;
+---
+
+<header class="global-topbar">
+  <a class="brand-mark brand-link" href="/">BTS</a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    aria-label="Abrir menú"
+    data-menu-toggle
+  >
+    <span class="menu-mark" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+</header>
+
+<aside id="site-menu" class="fullscreen-menu" aria-hidden="true" data-menu-panel>
+  <div class="fullscreen-menu-inner panel">
+    <div class="fullscreen-menu-top">
+      <p class="eyebrow">Menú</p>
+      <button
+        class="menu-close"
+        type="button"
+        aria-label="Cerrar menú"
+        data-menu-close
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <nav class="fullscreen-menu-nav" aria-label="Navegación principal">
+      {showHomeLink && <a href="/" data-menu-link>Inicio</a>}
+      <a href="/#disfrutaras" data-menu-link>Disfrutarás</a>
+      <a href="/#zonas" data-menu-link>Zonas</a>
+      <a href="/#cronograma" data-menu-link>Cronograma</a>
+      <a href="/fotos" data-menu-link>Fotos</a>
+      <a href="/tickets" data-menu-link>Entradas</a>
+    </nav>
+  </div>
+</aside>

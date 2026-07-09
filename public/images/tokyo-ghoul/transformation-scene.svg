@@ -1,0 +1,40 @@
+<svg width="1400" height="920" viewBox="0 0 1400 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="920" fill="#040405"/>
+  <rect width="1400" height="920" fill="url(#bg)"/>
+  <rect x="106" y="118" width="1188" height="684" rx="34" fill="#0A0A0E" stroke="#23232B" stroke-width="2"/>
+  <circle cx="1138" cy="210" r="154" fill="url(#orb)" fill-opacity=".35"/>
+  <path d="M316 697c54-198 124-314 212-349 72-29 169-18 292 35 49 21 122 34 219 39-56 53-91 106-104 159-21 86-64 152-131 200-68 49-149 74-242 74-120 0-210-53-270-158Z" fill="#13131A"/>
+  <path d="M777 311c69 15 143 57 203 114 68 66 108 145 114 229-94-15-182-54-263-117-81-64-137-140-160-225 28-8 64-9 106-1Z" fill="url(#slice)"/>
+  <path d="M636 327c-61 11-118 42-162 90-49 54-80 123-85 199 76-15 144-49 203-101 61-54 102-118 120-192-21-4-46-3-76 4Z" fill="#1A1A23"/>
+  <path d="M366 258L1106 659" stroke="url(#line1)" stroke-width="12" stroke-linecap="round" stroke-opacity=".62"/>
+  <path d="M444 211L1164 590" stroke="url(#line2)" stroke-width="7" stroke-linecap="round" stroke-opacity=".42"/>
+  <path d="M374 742h385" stroke="#ECE6DC" stroke-opacity=".2" stroke-width="8" stroke-linecap="round"/>
+  <text x="170" y="170" fill="#ECE6DC" fill-opacity=".88" font-family="Georgia, serif" font-size="42" letter-spacing="6">THE TRANSFORMATION</text>
+  <text x="170" y="764" fill="#B5262B" fill-opacity=".94" font-family="Arial, sans-serif" font-size="18" letter-spacing="5">PLACEHOLDER / TRANSFORMATION-SCENE</text>
+  <defs>
+    <linearGradient id="bg" x1="156" y1="98" x2="1208" y2="904" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14141C"/>
+      <stop offset=".58" stop-color="#07070A"/>
+      <stop offset="1" stop-color="#17080A"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1138 210) rotate(90) scale(154)">
+      <stop stop-color="#DC1E24"/>
+      <stop offset="1" stop-color="#DC1E24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slice" x1="1048" y1="405" x2="741" y2="614" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D41F25"/>
+      <stop offset=".55" stop-color="#6D0E12"/>
+      <stop offset="1" stop-color="#290406"/>
+    </linearGradient>
+    <linearGradient id="line1" x1="316" y1="258" x2="1106" y2="659" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#541016"/>
+      <stop offset=".5" stop-color="#E32A31"/>
+      <stop offset="1" stop-color="#541016"/>
+    </linearGradient>
+    <linearGradient id="line2" x1="444" y1="211" x2="1164" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEE6D8"/>
+      <stop offset=".5" stop-color="#B41D23"/>
+      <stop offset="1" stop-color="#EEE6D8"/>
+    </linearGradient>
+  </defs>
+</svg>
