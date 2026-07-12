@@ -7,6 +7,9 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://lizgonzales02.github.io',
+  base: '/PATRIASARMY/',
+
   vite: {
     plugins: [tailwindcss()]
   },
