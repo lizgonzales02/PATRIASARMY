@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import SceneImage from "../components/SceneImage";
 import SiteMenu from "../components/SiteMenu.astro";
+import PagoQR from "../components/PagoQR.tsx";
 import "../styles/global.css";
 
 const PRECIO = 30;
@@ -112,6 +113,16 @@ const PRECIO = 30;
         <button type="submit" class="hero-btn hero-btn-primary form-submit">Reservar entrada</button>
         <p class="form-note" id="form-note" hidden></p>
       </form>
+    </section>
+
+    <section class="pago-section panel" data-reveal-group>
+      <div class="menu-section-copy" data-reveal>
+        <p class="eyebrow">Pago</p>
+        <h2>Paga con el QR de tu preferencia</h2>
+      </div>
+      <div data-reveal>
+        <PagoQR client:visible />
+      </div>
     </section>
   </main>
 
